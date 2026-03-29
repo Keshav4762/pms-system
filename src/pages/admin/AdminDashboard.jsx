@@ -18,7 +18,7 @@ const AdminDashboard = () => {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-4">Admin Dashboard</h1>
+      <h1 className="text-2xl font-bold mb-4 text-gray-700">Admin Dashboard</h1>
 
       {/* Cards */}
       <div className="grid grid-cols-3 gap-4 mb-6">

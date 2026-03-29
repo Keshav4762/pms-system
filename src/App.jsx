@@ -16,18 +16,7 @@ import RFQPage from "./pages/admin/RFQPage";
 import BidsPage from "./pages/admin/BidsPage";
 import POPage from "./pages/admin/POPage";
 
-// Dummy pages (abhi simple banayenge)
-// const AdminDashboard = () => (
-//   <div className="p-4">
-//     <h1 className="text-2xl font-bold mb-4">Admin Dashboard</h1>
-//     <CreateRFQ />
-//     <RFQList />
-//     <BidComparison />
-//     <CreatePO />
-//     <POList />
-//   </div>
-// );
-// Protected Route
+
 const ProtectedRoute = ({ children, role }) => {
   const user = JSON.parse(localStorage.getItem("currentUser"));
 

@@ -20,7 +20,7 @@ const BidComparison = () => {
 
   return (
     <div className="p-4">
-      <h2 className="text-xl font-bold mb-4">Bid Comparison</h2>
+      <h2 className="text-xl font-bold mb-4 text-gray-700">Bid Comparison</h2>
 
       <table className="w-full border rounded-lg overflow-hidden">
         <thead className="bg-gray-800 text-white">

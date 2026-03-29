@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 const Layout = ({ children }) => {
   const user = JSON.parse(localStorage.getItem("currentUser"));
   const navigate = useNavigate();
+  const roleLabel = user?.role
+    ? `${user.role.charAt(0).toUpperCase()}${user.role.slice(1)} Panel`
+    : "PMS";
 
   const menu = {
     admin: [
@@ -28,7 +31,8 @@ const Layout = ({ children }) => {
       
       {/* Sidebar */}
       <div className="w-64 bg-gray-900 text-white p-5">
-        <h2 className="text-2xl font-bold mb-6">PMS</h2>
+        <h2 className="text-2xl font-bold mb-1">PMS</h2>
+        <p className="text-sm text-gray-300 mb-6">{roleLabel}</p>
 
         {menu[user?.role]?.map((item, index) => (
           <p
