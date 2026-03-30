@@ -16,7 +16,7 @@ Use the following credentials to explore different roles:
 
 👨‍🔧 Employee
 
-- Username: "employee"
+- Username: "emp1"
 - Password: "123"
 
 ✅ Approver / Manager
