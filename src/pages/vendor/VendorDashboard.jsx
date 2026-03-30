@@ -2,11 +2,20 @@ import { useEffect, useState } from "react";
 
 const VendorDashboard = () => {
   const [rfqs, setRfqs] = useState([]);
+  const [submittedBidIds, setSubmittedBidIds] = useState([]);
 
   useEffect(() => {
     const loadData = () => {
-        const data = JSON.parse(localStorage.getItem("rfqs")) || [];
-        setRfqs(data);
+      const data = JSON.parse(localStorage.getItem("rfqs")) || [];
+      const bids = JSON.parse(localStorage.getItem("bids")) || [];
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+      const vendorBidIds = bids
+        .filter((bid) => bid.vendor === currentUser?.username)
+        .map((bid) => bid.rfqId);
+
+      setRfqs(data);
+      setSubmittedBidIds(vendorBidIds);
     };
 
     loadData();
@@ -14,7 +23,7 @@ const VendorDashboard = () => {
     window.addEventListener("focus", loadData);
 
     return () => window.removeEventListener("focus", loadData);
-    }, []);
+  }, []);
 
   return (
     <div className="p-4">
@@ -35,12 +44,18 @@ const VendorDashboard = () => {
               <td>{r.item}</td>
               <td>{r.quantity}</td>
               <td>
-                <a
-                  href={`/vendor/bid/${r.id}`}
-                  className="text-blue-500 underline"
-                >
-                  Submit Bid
-                </a>
+                {submittedBidIds.includes(r.id) ? (
+                  <span className="font-medium text-green-600">
+                    Bid Submitted
+                  </span>
+                ) : (
+                  <a
+                    href={`/vendor/bid/${r.id}`}
+                    className="text-blue-500 underline"
+                  >
+                    Submit Bid
+                  </a>
+                )}
               </td>
             </tr>
           ))}
